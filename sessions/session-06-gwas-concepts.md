@@ -7,9 +7,9 @@ has_toc: true
 
 # Session 6: Genetics and GWAS Concepts
 
-**Liver Cancer Genetics Group Training**  
+**Nigerian Liver Cancer Molecular Research Group Training**  
 **Olabode Omotoso** · olabodeomotoso@gmail.com  
-For the Nigerian Liver Cancer Molecular Research Group
+
 December 13, 2026 
 
 SNPs, allele frequency, genotypes, linkage disequilibrium, Hardy-Weinberg equilibrium, association testing, Manhattan and Q-Q plots, and why African genomic diversity matters for GWAS.
@@ -337,7 +337,7 @@ Discuss:
 4. Does this prove that G causes liver cancer?
 5. What information must be checked before interpreting the result?
 
-**Instructor answer:** Each additional G allele is associated with 1.60 times the estimated odds under the fitted model. The CI excludes 1 and the P value passes the class threshold. The result does not establish causality. Check QC, allele coding, sample size, case-control balance, relatedness, population structure, covariates, nearby LD support, replication, and biological follow-up.
+**Answer:** Each additional G allele is associated with 1.60 times the estimated odds under the fitted model. The CI excludes 1 and the P value passes the class threshold. The result does not establish causality. Check QC, allele coding, sample size, case-control balance, relatedness, population structure, covariates, nearby LD support, replication, and biological follow-up.
 
 ## 14. Knowledge check
 

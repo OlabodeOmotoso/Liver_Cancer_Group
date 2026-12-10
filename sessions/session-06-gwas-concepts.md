@@ -24,7 +24,7 @@ By the end of this session, participants should be able to:
 1. Distinguish DNA, chromosomes, loci, alleles, genotypes, and SNPs.
 2. Calculate allele and genotype frequencies from a small sample.
 3. Explain minor allele frequency and why rare variants require larger samples.
-4. Describe linkage disequilibrium using \(D'\) and \(r^2\).
+4. Describe linkage disequilibrium using D' and r².
 5. Calculate Hardy-Weinberg expected genotype counts and interpret HWE as a diagnostic tool.
 6. Explain the logic of case-control GWAS and an additive dosage model.
 7. Interpret odds ratios, confidence intervals, P values, Manhattan plots, and Q-Q plots.
@@ -73,11 +73,9 @@ For the genotypes `AA, AG, GG, AG, AA`,:
 
 ## 2. Allele frequency, genotype frequency, and MAF
 
-For \(N\) diploid people with counts \(n_{AA}\), \(n_{Aa}\), and \(n_{aa}\):
+For N diploid people with genotype counts nAA, nAa, and naa:
 
-\[
-\text{frequency}(a)=\frac{2n_{aa}+n_{Aa}}{2N}
-\]
+frequency(a) = (2 × naa + nAa) / (2 × N)
 
 The **minor allele frequency (MAF)** is the frequency of the less common allele in the analyzed dataset. MAF ranges from 0 to 0.5. The minor allele can differ across populations, cohorts, or data releases.
 
@@ -90,21 +88,21 @@ Why MAF matters:
 
 ## 3. Hardy-Weinberg equilibrium
 
-If allele frequencies are \(p\) and \(q=1-p\), HWE predicts:
+If allele frequencies are p and q = 1 − p, HWE predicts:
 
-\[
-P(AA)=p^2,\quad P(Aa)=2pq,\quad P(aa)=q^2
-\]
+P(AA) = p²
+P(Aa) = 2pq
+P(aa) = q²
 
 ![Hardy-Weinberg genotype expectations](assets/images/hwe_expectations.png)
 
 ### Worked example
 
-Suppose \(N=200\) and the minor allele frequency is \(q=0.20\), so \(p=0.80\).
+Suppose N = 200 and the minor allele frequency is q = 0.20, so p = 0.80.
 
-- Expected AA: \(p^2N=0.64\times200=128\)
-- Expected Aa: \(2pqN=0.32\times200=64\)
-- Expected aa: \(q^2N=0.04\times200=8\)
+Expected AA: p² × 200 = 0.64 × 200 = 128
+Expected Aa: 2pq × 200 = 0.32 × 200 = 64
+Expected aa: q² × 200 = 0.04 × 200 = 8
 
 HWE is commonly assessed in controls for a case-control GWAS. A strong departure may reflect genotyping problems, population structure, non-random mating, selection, inbreeding, or chance. HWE is a diagnostic signal requiring investigation, not automatic proof that a SNP is invalid.
 
@@ -112,8 +110,8 @@ HWE is commonly assessed in controls for a case-control GWAS. A strong departure
 
 **Linkage disequilibrium (LD)** is the non-random association of alleles at different loci. Nearby variants are often correlated because recombination has not completely separated them.
 
-- \(r^2\) measures correlation and is especially useful for tagging and power.
-- \(D'\) describes historical recombination relative to the maximum possible disequilibrium.
+- r² measures correlation and is especially useful for tagging and power.
+- D' describes historical recombination relative to the maximum possible disequilibrium.
 - A tag SNP may represent information from several correlated SNPs.
 - An associated SNP is not automatically causal; the causal variant may be correlated with it.
 
@@ -127,11 +125,10 @@ A genome-wide association study tests variants across the genome for association
 
 For a binary phenotype such as case versus control, a common model is logistic regression:
 
-\[
-\log\left(\frac{P(Y=1)}{1-P(Y=1)}\right)=\beta_0+\beta_GG+\beta_1X_1+\cdots+\beta_kX_k
-\]
+log(P(case)/(1 − P(case))) =
+β0 + βG × G + β1X1 + ... + βkXk
 
-Here, \(G\) is often coded 0, 1, or 2 copies of the effect allele. Then \(e^{\beta_G}\) is the per-effect-allele odds ratio under an additive model.
+Here, G is often coded as 0, 1, or 2 copies of the effect allele. Then exp(βG) is the per-effect-allele odds ratio under an additive model.
 
 A typical GWAS workflow is:
 
@@ -170,21 +167,17 @@ Testing many variants creates many opportunities for small P values by chance.
 
 The Bonferroni threshold is:
 
-\[
-\alpha_{adjusted}=\frac{0.05}{M}
-\]
+Adjusted significance threshold = 0.05 / M
 
 For the 10,000-marker training dataset:
 
-\[
-\frac{0.05}{10,000}=5\times10^{-6}
-\]
+0.05 / 10,000 = 5 × 10⁻⁶
 
-The conventional threshold often used for common-variant GWAS is \(5\times10^{-8}\). For this class, use \(5\times10^{-6}\) only as the teaching Bonferroni threshold for 10,000 tests. Do not describe it as the universal GWAS threshold.
+The conventional threshold often used for common-variant GWAS is 5 × 10⁻⁸. For this class, use 5 × 10⁻⁶ only as the teaching Bonferroni threshold for 10,000 tests. This is not the universal GWAS threshold.
 
 ## 8. Manhattan plots
 
-A Manhattan plot places genomic position on the x-axis and \(-\log_{10}(P)\) on the y-axis. A smaller P value appears higher on the plot.
+A Manhattan plot places genomic position on the x-axis and −log10(P) on the y-axis. A smaller P value appears higher on the plot.
 
 ![Illustrative Manhattan plot](assets/images/manhattan_concept.png)
 
@@ -240,7 +233,7 @@ Avoid turning population labels into biological stereotypes. Interpret genetic s
 
 ## 12. Preview the Session 7 files
 
-### Get the files
+Get the files
 # Create data directory
 mkdir -p Session_7/data
 cd Session_7/data
@@ -254,6 +247,9 @@ wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Se
 wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/Nigeria_HCC_phenotype.tsv
 wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/Nigeria_HCC_covariates.tsv
 wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/data_dictionary.tsv
+
+# Download metadata
+wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/simulation_summary.json
 
 # Verify download
 ls -lh
@@ -344,7 +340,7 @@ Suppose an additive logistic regression reports:
 Effect allele = G
 OR = 1.60
 95% CI = 1.20 to 2.13
-P = 8.0 × 10^-7
+P = 8.0 × 10⁻⁷
 MAF = 0.22
 ```
 
@@ -352,7 +348,7 @@ Discuss:
 
 1. What does OR = 1.60 mean under the additive model?
 2. Does the confidence interval include 1?
-3. Does the marker pass the class threshold of \(5\times10^{-6}\)?
+3. Does the marker pass the class threshold of 5 × 10⁻⁶?
 4. Does this prove that G causes liver cancer?
 5. What information must be checked before interpreting the result?
 
@@ -361,10 +357,10 @@ Discuss:
 ## 14. Knowledge check
 
 1. What is the difference between an allele and a genotype?
-2. Why are there \(2N\) autosomal allele copies in \(N\) diploid people?
+2. Why are there 2N autosomal allele copies in N diploid people?
 3. What does MAF = 0.05 mean?
-4. What does \(r^2\) describe in an LD context?
-5. For \(p=0.7\) and \(q=0.3\), what are the HWE genotype proportions?
+4. What does r² describe in an LD context?
+5. For p = 0.7 and q = 0.3, what are the HWE genotype proportions?
 6. Why are HWE tests often examined in controls?
 7. What does an OR below 1 mean?
 8. Why is multiple-testing correction required in GWAS?

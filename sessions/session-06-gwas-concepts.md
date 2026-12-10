@@ -240,7 +240,26 @@ Avoid turning population labels into biological stereotypes. Interpret genetic s
 
 ## 12. Preview the Session 7 files
 
-The three files must share the same prefix:
+### Get the files
+# Create data directory
+mkdir -p Session_7/data
+cd Session_7/data
+
+# Download the PLINK files we will use for Session 7
+wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/Nigeria_HCC_training_raw.bed
+wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/Nigeria_HCC_training_raw.bim
+wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/Nigeria_HCC_training_raw.fam
+
+# Download phenotype and covariate files
+wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/Nigeria_HCC_phenotype.tsv
+wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/Nigeria_HCC_covariates.tsv
+wget https://raw.githubusercontent.com/OlabodeOmotoso/Liver_Cancer_Group/main/Session_7/data/data_dictionary.tsv
+
+# Verify download
+ls -lh
+
+
+The three PLINK files must share the same prefix:
 
 ```text
 Nigeria_HCC_training_raw.bed
@@ -256,7 +275,7 @@ Nigeria_HCC_training_raw.fam
 | BIM | Text | One row per marker: chromosome, SNP ID, genetic distance, base-pair position, allele 1, allele 2 |
 | FAM | Text | One row per participant: FID, IID, father, mother, sex, phenotype |
 
-### Dataset facts for this class
+### Information about the dataset
 
 - 1,000 synthetic participants
 - 10,000 synthetic markers
@@ -268,7 +287,7 @@ Nigeria_HCC_training_raw.fam
 
 ### Safe inspection only
 
-In the Ubuntu terminal inside the Session 7 folder:
+In the terminal inside the Session 7 folder:
 
 ```bash
 ls -lh data/Nigeria_HCC_training_raw.*
